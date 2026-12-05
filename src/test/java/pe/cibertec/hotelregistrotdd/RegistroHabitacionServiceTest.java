@@ -64,4 +64,14 @@ class RegistroHabitacionServiceTest {
                 resultado
         );
     }
+    @Test
+    void registrar_conFechaActual_muestraMensajeDeError() {
+        String resultado = service.registrar(
+                "101",
+                "Carlos",
+                LocalDate.of(2026, 12, 4)
+        );
+
+        assertEquals("Debe ingresar una fecha valida", resultado);
+    }
 }
