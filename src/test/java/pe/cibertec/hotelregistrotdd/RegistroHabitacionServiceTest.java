@@ -6,6 +6,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -39,6 +40,7 @@ class RegistroHabitacionServiceTest {
         );
 
         assertEquals("Debe ingresar los datos requeridos", resultado);
+        verifyNoInteractions(repository);
     }
     @Test
     void registrar_conNumeroHabitacionInvalido_muestraMensajeDeError() {
@@ -49,6 +51,7 @@ class RegistroHabitacionServiceTest {
         );
 
         assertEquals("Ingrese una habitación valida", resultado);
+        verifyNoInteractions(repository);
     }
     @Test
     void registrar_conNombreMenorACuatroCaracteres_muestraMensajeDeError() {
@@ -62,6 +65,7 @@ class RegistroHabitacionServiceTest {
                 "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
                 resultado
         );
+        verifyNoInteractions(repository);
     }
     @Test
     void registrar_conFechaActual_muestraMensajeDeError() {
@@ -72,6 +76,7 @@ class RegistroHabitacionServiceTest {
         );
 
         assertEquals("Debe ingresar una fecha valida", resultado);
+        verifyNoInteractions(repository);
     }
     @Test
     void registrar_conDatosValidos_guardaHabitacionY_muestraMensajeExitoso() {
