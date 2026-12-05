@@ -26,7 +26,7 @@ public class RegistroHabitacionService {
         if (!esNombreValido(cliente)) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
-        if (!fecha.isAfter(LocalDate.now(clock))) {
+        if (!esFechaValida(fecha)) {
             return "Debe ingresar una fecha valida";
         }
 
@@ -43,5 +43,7 @@ public class RegistroHabitacionService {
     private boolean esNombreValido(String cliente) {
         return cliente.replaceAll("[^\\p{L}]", "").length() >= 4;
     }
-
+    private boolean esFechaValida(LocalDate fecha) {
+        return fecha.isAfter(LocalDate.now(clock));
+    }
 }
