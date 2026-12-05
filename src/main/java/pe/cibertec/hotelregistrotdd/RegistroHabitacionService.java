@@ -29,8 +29,9 @@ public class RegistroHabitacionService {
         if (!esFechaValida(fecha)) {
             return "Debe ingresar una fecha valida";
         }
+        repository.guardar(numero, cliente, fecha);
 
-        return null;
+        return "El registro ha sido exitoso";
     }
     private boolean esNumeroHabitacionValido(String numero) {
         return numero.matches("[1-3][0-9]{2}");
