@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
+import static org.mockito.Mockito.verify;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -30,7 +30,6 @@ class RegistroHabitacionServiceTest {
 
         service = new RegistroHabitacionService(repository, reloj);
     }
-
     @Test
     void registrar_conCampoEnBlanco_muestraMensajeDeDatosRequeridos() {
         String resultado = service.registrar(
@@ -73,5 +72,18 @@ class RegistroHabitacionServiceTest {
         );
 
         assertEquals("Debe ingresar una fecha valida", resultado);
+    }
+    @Test
+    void registrar_conDatosValidos_guardaHabitacionY_muestraMensajeExitoso() {
+        LocalDate fecha = LocalDate.of(2026, 12, 20);
+
+        String resultado = service.registrar(
+                "101",
+                "Carlos",
+                fecha
+        );
+
+        assertEquals("El registro ha sido exitoso", resultado);
+        verify(repository).guardar("101", "Carlos", fecha);
     }
 }
