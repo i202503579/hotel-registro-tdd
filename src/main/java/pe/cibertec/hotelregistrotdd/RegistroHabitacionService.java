@@ -16,14 +16,17 @@ public class RegistroHabitacionService {
 
     public String registrar(String numero, String cliente, LocalDate fecha) {
 
-        if (numero == null || numero.isBlank() ||
-                cliente == null || cliente.isBlank() ||
-                fecha == null) {
-
+        if (tieneCamposVacios(numero, cliente, fecha)) {
             return "Debe ingresar los datos requeridos";
         }
 
         return null;
+    }
+
+    private boolean tieneCamposVacios(String numero, String cliente, LocalDate fecha) {
+        return numero == null || numero.isBlank()
+                || cliente == null || cliente.isBlank()
+                || fecha == null;
     }
 
 
