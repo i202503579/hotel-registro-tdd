@@ -23,7 +23,7 @@ public class RegistroHabitacionService {
         if (!esNumeroHabitacionValido(numero)) {
             return "Ingrese una habitación valida";
         }
-        if (cliente.replaceAll("[^\\p{L}]", "").length() < 4) {
+        if (!esNombreValido(cliente)) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
 
@@ -37,6 +37,8 @@ public class RegistroHabitacionService {
                 || cliente == null || cliente.isBlank()
                 || fecha == null;
     }
-
+    private boolean esNombreValido(String cliente) {
+        return cliente.replaceAll("[^\\p{L}]", "").length() >= 4;
+    }
 
 }
