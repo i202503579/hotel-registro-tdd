@@ -1,0 +1,44 @@
+package pe.cibertec.hotelregistrotdd;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+@ExtendWith(MockitoExtension.class)
+class RegistroHabitacionServiceTest {
+
+    @Mock
+    private HabitacionRepository repository;
+
+    private RegistroHabitacionService service;
+
+    @BeforeEach
+    void setUp() {
+        Clock reloj = Clock.fixed(
+                Instant.parse("2026-12-04T12:00:00Z"),
+                ZoneOffset.UTC
+        );
+
+        service = new RegistroHabitacionService(repository, reloj);
+    }
+
+    @Test
+    void registrar_conCampoEnBlanco_muestraMensajeDeDatosRequeridos() {
+        String resultado = service.registrar(
+                "",
+                "Carlos",
+                LocalDate.of(2026, 12, 20)
+        );
+
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+    }
+}
