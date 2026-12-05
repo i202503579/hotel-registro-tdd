@@ -20,13 +20,15 @@ public class RegistroHabitacionService {
             return "Debe ingresar los datos requeridos";
         }
 
-        if (!numero.matches("[1-3][0-9]{2}")) {
+        if (!esNumeroHabitacionValido(numero)) {
             return "Ingrese una habitación valida";
         }
 
         return null;
     }
-
+    private boolean esNumeroHabitacionValido(String numero) {
+        return numero.matches("[1-3][0-9]{2}");
+    }
     private boolean tieneCamposVacios(String numero, String cliente, LocalDate fecha) {
         return numero == null || numero.isBlank()
                 || cliente == null || cliente.isBlank()
